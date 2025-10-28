@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense Zero</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- ヘッダー: ゲーム情報表示 -->
+        <div class="game-header">
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">HP:</span>
+                    <span id="hp-display" class="status-value">20</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Gold:</span>
+                    <span id="gold-display" class="status-value">200</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Wave:</span>
+                    <span id="wave-display" class="status-value">1/20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- メインゲームエリア -->
+        <div class="game-area">
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+        </div>
+
+        <!-- タワー情報パネル（タワー選択時に表示） -->
+        <div id="tower-info-panel" class="tower-info-panel hidden">
+            <h3 id="tower-info-title">タワー情報</h3>
+            <div id="tower-info-content">
+                <p><strong>レベル:</strong> <span id="tower-level">1</span></p>
+                <p><strong>攻撃力:</strong> <span id="tower-damage">0</span></p>
+                <p><strong>射程:</strong> <span id="tower-range">0</span></p>
+                <p><strong>攻撃速度:</strong> <span id="tower-speed">0</span>s</p>
+            </div>
+            <div class="tower-actions">
+                <button id="upgrade-btn" class="btn btn-upgrade">
+                    アップグレード (<span id="upgrade-cost">0</span>G)
+                </button>
+                <button id="sell-btn" class="btn btn-sell">
+                    売却 (<span id="sell-value">0</span>G)
+                </button>
+            </div>
+            <button id="close-panel-btn" class="btn btn-close">閉じる</button>
+        </div>
+
+        <!-- 下部UI: タワー選択とゲーム操作 -->
+        <div class="game-footer">
+            <div class="tower-selection">
+                <h3>タワー選択</h3>
+                <div class="tower-buttons">
+                    <button class="tower-btn" data-tower-type="basic">
+                        <div class="tower-icon basic-tower"></div>
+                        <div class="tower-info">
+                            <div class="tower-name">基本</div>
+                            <div class="tower-cost">50G</div>
+                        </div>
+                    </button>
+                    <button class="tower-btn" data-tower-type="sniper">
+                        <div class="tower-icon sniper-tower"></div>
+                        <div class="tower-info">
+                            <div class="tower-name">スナイパー</div>
+                            <div class="tower-cost">100G</div>
+                        </div>
+                    </button>
+                    <button class="tower-btn" data-tower-type="aoe">
+                        <div class="tower-icon aoe-tower"></div>
+                        <div class="tower-info">
+                            <div class="tower-name">範囲攻撃</div>
+                            <div class="tower-cost">150G</div>
+                        </div>
+                    </button>
+                    <button class="tower-btn" data-tower-type="slow">
+                        <div class="tower-icon slow-tower"></div>
+                        <div class="tower-info">
+                            <div class="tower-name">減速</div>
+                            <div class="tower-cost">80G</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="start-wave-btn" class="btn btn-primary btn-large">
+                    ウェーブ開始
+                </button>
+                <button id="pause-btn" class="btn btn-secondary">
+                    一時停止
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゲームオーバー画面 -->
+    <div id="game-over-screen" class="overlay-screen hidden">
+        <div class="screen-content">
+            <h1 class="screen-title">GAME OVER</h1>
+            <div class="screen-stats">
+                <p>到達ウェーブ: <span id="final-wave">0</span></p>
+                <p>撃破した敵: <span id="total-kills">0</span></p>
+                <p>獲得ゴールド: <span id="total-gold">0</span></p>
+            </div>
+            <div class="screen-buttons">
+                <button id="retry-btn" class="btn btn-primary btn-large">リトライ</button>
+                <button id="menu-btn" class="btn btn-secondary">メニューへ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゲームクリア画面 -->
+    <div id="victory-screen" class="overlay-screen hidden">
+        <div class="screen-content">
+            <h1 class="screen-title victory">VICTORY!</h1>
+            <div class="screen-stats">
+                <p>最終HP: <span id="final-hp">0</span></p>
+                <p>撃破した敵: <span id="victory-kills">0</span></p>
+                <p>獲得ゴールド: <span id="victory-gold">0</span></p>
+            </div>
+            <div class="screen-buttons">
+                <button id="victory-retry-btn" class="btn btn-primary btn-large">もう一度</button>
+                <button id="victory-menu-btn" class="btn btn-secondary">メニューへ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="js/utils.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/projectile.js"></script>
+    <script src="js/tower.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
